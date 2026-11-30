@@ -1,0 +1,17 @@
+# See [Connector Acceptance Tests](https://docs.airbyte.com/connector-development/testing-connectors/connector-acceptance-tests-reference)
+# for more information about how to configure these tests
+connector_image: airbyte/source-exact-online:dev
+acceptance_tests:
+  spec:
+    tests:
+      - spec_path: "manifest.yaml"
+  connection:
+    bypass_reason: "Exact Online rejects non-HTTPS/localhost OAuth redirect URIs, so CI cannot complete the consent flow, and its refresh tokens are single-use with a 600s access-token lifetime, so a stored secret would go stale after one run with no way to write the rotated token back"
+  discovery:
+    bypass_reason: "Exact Online rejects non-HTTPS/localhost OAuth redirect URIs, so CI cannot complete the consent flow, and its refresh tokens are single-use with a 600s access-token lifetime, so a stored secret would go stale after one run with no way to write the rotated token back"
+  basic_read:
+    bypass_reason: "Exact Online rejects non-HTTPS/localhost OAuth redirect URIs, so CI cannot complete the consent flow, and its refresh tokens are single-use with a 600s access-token lifetime, so a stored secret would go stale after one run with no way to write the rotated token back"
+  incremental:
+    bypass_reason: "Exact Online rejects non-HTTPS/localhost OAuth redirect URIs, so CI cannot complete the consent flow, and its refresh tokens are single-use with a 600s access-token lifetime, so a stored secret would go stale after one run with no way to write the rotated token back"
+  full_refresh:
+    bypass_reason: "Exact Online rejects non-HTTPS/localhost OAuth redirect URIs, so CI cannot complete the consent flow, and its refresh tokens are single-use with a 600s access-token lifetime, so a stored secret would go stale after one run with no way to write the rotated token back"
