@@ -82,6 +82,9 @@ streams:
           $ref: "#/definitions/linked/HttpRequester/error_handler"
         request_headers:
           $ref: "#/definitions/linked/HttpRequester/request_headers"
+        request_parameters:
+          $select: >-
+            Code,Description,AddressLine1,AddressLine2,AddressLine3,ArchiveDate,BlockingStatus,BusinessTypeCode,BusinessTypeDescription,ChamberOfCommerceEstablishment,ChamberOfCommerceNumber,City,Class_01,Class_02,Class_03,Class_04,Class_05,CompanySizeCode,CompanySizeDescription,Country,Created,Creator,CreatorFullName,Currency,Current,Customer,CustomerCode,CustomerName,DatevAccountantNumber,DatevClientNumber,DivisionMoveDate,Email,Fax,Hid,IsDossierDivision,IsMainDivision,IsPracticeDivision,Legislation,Modified,Modifier,ModifierFullName,OBNumber,Phone,Postcode,SbiCode,SbiDescription,SectorCode,SectorDescription,ShareCapital,SiretNumber,StartDate,State,Status,SubsectorCode,SubsectorDescription,TaxOfficeNumber,TaxReferenceNumber,TemplateCode,VATNumber,Website
       record_selector:
         type: RecordSelector
         extractor:
@@ -97,11 +100,248 @@ streams:
         type: object
         $schema: http://json-schema.org/schema#
         properties:
+          Fax:
+            type:
+              - string
+              - "null"
+          Hid:
+            type:
+              - string
+              - "null"
+          City:
+            type:
+              - string
+              - "null"
           Code:
             type:
               - integer
               - "null"
+          Email:
+            type:
+              - string
+              - "null"
+          Phone:
+            type:
+              - string
+              - "null"
+          State:
+            type:
+              - string
+              - "null"
+          Status:
+            type:
+              - integer
+              - "null"
+          Country:
+            type:
+              - string
+              - "null"
+          Created:
+            type:
+              - string
+              - "null"
+            format: date-time
+          Creator:
+            type:
+              - string
+              - "null"
+          Current:
+            type:
+              - boolean
+              - "null"
+          SbiCode:
+            type:
+              - string
+              - "null"
+          Website:
+            type:
+              - string
+              - "null"
+          Class_01:
+            type:
+              - string
+              - "null"
+          Class_02:
+            type:
+              - string
+              - "null"
+          Class_03:
+            type:
+              - string
+              - "null"
+          Class_04:
+            type:
+              - string
+              - "null"
+          Class_05:
+            type:
+              - string
+              - "null"
+          Currency:
+            type:
+              - string
+              - "null"
+          Customer:
+            type:
+              - string
+              - "null"
+          Modified:
+            type:
+              - string
+              - "null"
+            format: date-time
+          Modifier:
+            type:
+              - string
+              - "null"
+          OBNumber:
+            type:
+              - string
+              - "null"
+          Postcode:
+            type:
+              - string
+              - "null"
+          StartDate:
+            type:
+              - string
+              - "null"
+            format: date-time
+          VATNumber:
+            type:
+              - string
+              - "null"
+          SectorCode:
+            type:
+              - string
+              - "null"
+          ArchiveDate:
+            type:
+              - string
+              - "null"
+            format: date-time
           Description:
+            type:
+              - string
+              - "null"
+          Legislation:
+            type:
+              - string
+              - "null"
+          SiretNumber:
+            type:
+              - string
+              - "null"
+          AddressLine1:
+            type:
+              - string
+              - "null"
+          AddressLine2:
+            type:
+              - string
+              - "null"
+          AddressLine3:
+            type:
+              - string
+              - "null"
+          CustomerCode:
+            type:
+              - string
+              - "null"
+          CustomerName:
+            type:
+              - string
+              - "null"
+          ShareCapital:
+            type:
+              - number
+              - "null"
+          TemplateCode:
+            type:
+              - string
+              - "null"
+          SubsectorCode:
+            type:
+              - string
+              - "null"
+          BlockingStatus:
+            type:
+              - integer
+              - "null"
+          IsMainDivision:
+            type:
+              - boolean
+              - "null"
+          SbiDescription:
+            type:
+              - string
+              - "null"
+          CompanySizeCode:
+            type:
+              - string
+              - "null"
+          CreatorFullName:
+            type:
+              - string
+              - "null"
+          TaxOfficeNumber:
+            type:
+              - string
+              - "null"
+          BusinessTypeCode:
+            type:
+              - string
+              - "null"
+          DivisionMoveDate:
+            type:
+              - string
+              - "null"
+            format: date-time
+          ModifierFullName:
+            type:
+              - string
+              - "null"
+          DatevClientNumber:
+            type:
+              - string
+              - "null"
+          IsDossierDivision:
+            type:
+              - boolean
+              - "null"
+          SectorDescription:
+            type:
+              - string
+              - "null"
+          IsPracticeDivision:
+            type:
+              - boolean
+              - "null"
+          TaxReferenceNumber:
+            type:
+              - string
+              - "null"
+          SubsectorDescription:
+            type:
+              - string
+              - "null"
+          DatevAccountantNumber:
+            type:
+              - string
+              - "null"
+          CompanySizeDescription:
+            type:
+              - string
+              - "null"
+          BusinessTypeDescription:
+            type:
+              - string
+              - "null"
+          ChamberOfCommerceNumber:
+            type:
+              - string
+              - "null"
+          ChamberOfCommerceEstablishment:
             type:
               - string
               - "null"
@@ -135,8 +375,15 @@ streams:
               {{ format_datetime(record['DivisionMoveDate'][6:-2] | int,
               '%Y-%m-%dT%H:%M:%S.%fZ', '%ms') if record['DivisionMoveDate'] else
               None }}
+          - type: AddedFieldDefinition
+            path:
+              - ArchiveDate
+            value: >-
+              {{ format_datetime(record['ArchiveDate'][6:-2] | int,
+              '%Y-%m-%dT%H:%M:%S.%fZ', '%ms') if record['ArchiveDate'] else None
+              }}
   - type: DeclarativeStream
-    name: bulk__crm__accounts
+    name: bulk_crm__accounts
     retriever:
       type: SimpleRetriever
       decoder:
@@ -160,7 +407,7 @@ streams:
             Modified ge datetime'{{ format_datetime(stream_interval.start_time,
             '%Y-%m-%dT%H:%M:%S') }}'
           $select: >-
-            ID,Fax,City,Code,GLAP,Logo,Name,Type,Email,Phone,State,IsBank,Parent,Source,Status,Blocked,Country,Created,Creator,EndDate,IsPilot,IsSales,LogoUrl,Remarks,Website,CostPaid,Currency,Division,IsAgency,IsMember,Language,Latitude,Modified,Modifier,Postcode,IsMailing,Longitude,StartDate,StateName,VATNumber,DunsNumber,IsPurchase,IsReseller,IsSupplier,LeadSource,SearchCode,CanDropShip,CompanySize,CountryName,MainContact,StatusSince,AddressLine1,AddressLine2,BusinessType,IsAccountant,IsAnonymised,IsCompetitor,LogoFileName,SalesVATCode,CustomerSince,DiscountSales,SalesCurrency,SecurityLevel,AccountManager,ActivitySector,Classification,CodeAtSupplier,ControlledDate,DeliveryAdvice,GLAccountSales,InvoiceAccount,ShippingMethod,Classification1,Classification2,Classification3,Classification4,Classification5,Classification6,Classification7,Classification8,CreatorFullName,CreditLineSales,InvoicingMethod,PurchaseVATCode,DiscountPurchase,LogoThumbnailUrl,ModifierFullName,PeppolIdentifier,PurchaseCurrency,PurchaseLeadDays,ShippingLeadDays,AccountManagerHID,ChamberOfCommerce,GLAccountPurchase,CreditLinePurchase,InvoiceAccountCode,InvoiceAccountName,ShowRemarkForSales,LanguageDescription,IncotermAddressSales,PeppolIdentifierType,ConsolidationScenario,InvoiceAttachmentType,PaymentConditionSales,SeparateInvPerProject,AccountManagerFullName,EnableSalesPaymentLink,HasWithholdingTaxSales,RecepientOfCommissions,SalesVATCodeDescription,PaymentConditionPurchase,SalesCurrencyDescription,ClassificationDescription,IgnoreDatevWarningMessage,PurchaseVATCodeDescription,SeparateInvPerSubscription,PurchaseCurrencyDescription,AutomaticProcessProposedEntry,PaymentConditionSalesDescription,PaymentConditionPurchaseDescription
+            ID,Fax,City,Code,GLAP,Logo,Name,Type,Email,Phone,State,IsBank,Parent,Source,Status,Blocked,Country,Created,Creator,EndDate,IsPilot,IsSales,LogoUrl,Remarks,Website,CostPaid,Currency,Division,IsAgency,IsMember,Language,Latitude,Modified,Modifier,Postcode,IsMailing,Longitude,StartDate,StateName,VATNumber,DunsNumber,IsPurchase,IsReseller,IsSupplier,LeadSource,SearchCode,CanDropShip,CompanySize,CountryName,MainContact,StatusSince,AddressLine1,AddressLine2,BusinessType,IsAccountant,IsAnonymised,IsCompetitor,LogoFileName,SalesVATCode,CustomerSince,DiscountSales,SalesCurrency,SecurityLevel,AccountManager,ActivitySector,Classification,CodeAtSupplier,ControlledDate,DeliveryAdvice,GLAccountSales,InvoiceAccount,ShippingMethod,Classification1,Classification2,Classification3,Classification4,Classification5,Classification6,Classification7,Classification8,CreatorFullName,CreditLineSales,InvoicingMethod,PurchaseVATCode,DiscountPurchase,LogoThumbnailUrl,ModifierFullName,PeppolIdentifier,PurchaseCurrency,PurchaseLeadDays,ShippingLeadDays,AccountManagerHID,ChamberOfCommerce,GLAccountPurchase,CreditLinePurchase,InvoiceAccountCode,InvoiceAccountName,ShowRemarkForSales,LanguageDescription,IncotermAddressSales,PeppolIdentifierType,ConsolidationScenario,InvoiceAttachmentType,PaymentConditionSales,SeparateInvPerProject,AccountManagerFullName,EnableSalesPaymentLink,HasWithholdingTaxSales,RecepientOfCommissions,SalesVATCodeDescription,PaymentConditionPurchase,SalesCurrencyDescription,ClassificationDescription,IgnoreDatevWarningMessage,PurchaseVATCodeDescription,SeparateInvPerSubscription,PurchaseCurrencyDescription,AutomaticProcessProposedEntry,PaymentConditionSalesDescription,PaymentConditionPurchaseDescription,Accountant,ActivitySubSector,AddressLine3,AddressSource,BRIN,BSN,Costcenter,CostcenterDescription,CustomField,DatevCreditorCode,DatevDebtorCode,Document,EORINumber,EstablishedDate,GLAR,GlnNumber,IncotermAddressPurchase,IncotermCodePurchase,IncotermCodeSales,IncotermVersionPurchase,IncotermVersionSales,IntraStatArea,IntraStatDeliveryTerm,IntraStatSystem,IntraStatTransactionA,IntraStatTransactionB,IntraStatTransportMethod,IsExtraDuty,LeadPurpose,OINNumber,PayAsYouEarn,PhoneExtension,PriceList,Reseller,ResellerCode,ResellerName,RSIN,SalesTaxSchedule,SalesTaxScheduleCode,SalesTaxScheduleDescription,TradeName,UniqueTaxpayerReference,VATLiability
       record_selector:
         type: RecordSelector
         extractor:
@@ -189,10 +436,18 @@ streams:
         properties:
           ID:
             type: string
+          BSN:
+            type:
+              - "null"
+              - string
           Fax:
             type:
               - string
               - "null"
+          BRIN:
+            type:
+              - "null"
+              - string
           City:
             type:
               - string
@@ -205,6 +460,10 @@ streams:
             type:
               - string
               - "null"
+          GLAR:
+            type:
+              - "null"
+              - string
           Logo:
             type:
               - string
@@ -213,6 +472,10 @@ streams:
             type:
               - string
               - "null"
+          RSIN:
+            type:
+              - "null"
+              - string
           Type:
             type:
               - string
@@ -297,6 +560,10 @@ streams:
             type:
               - number
               - "null"
+          Document:
+            type:
+              - "null"
+              - string
           IsAgency:
             type:
               - number
@@ -323,6 +590,14 @@ streams:
             type:
               - string
               - "null"
+          Reseller:
+            type:
+              - "null"
+              - string
+          GlnNumber:
+            type:
+              - "null"
+              - string
           IsMailing:
             type:
               - number
@@ -331,6 +606,14 @@ streams:
             type:
               - number
               - "null"
+          OINNumber:
+            type:
+              - "null"
+              - string
+          PriceList:
+            type:
+              - "null"
+              - string
           StartDate:
             type:
               - string
@@ -339,14 +622,30 @@ streams:
             type:
               - string
               - "null"
+          TradeName:
+            type:
+              - "null"
+              - string
           VATNumber:
             type:
               - string
               - "null"
+          Accountant:
+            type:
+              - "null"
+              - string
+          Costcenter:
+            type:
+              - "null"
+              - string
           DunsNumber:
             type:
               - string
               - "null"
+          EORINumber:
+            type:
+              - "null"
+              - string
           IsPurchase:
             type:
               - boolean
@@ -392,6 +691,18 @@ streams:
             type:
               - string
               - "null"
+          CustomField:
+            type:
+              - "null"
+              - string
+          IsExtraDuty:
+            type:
+              - "null"
+              - boolean
+          LeadPurpose:
+            type:
+              - "null"
+              - string
           MainContact:
             type:
               - string
@@ -408,6 +719,10 @@ streams:
             type:
               - string
               - "null"
+          AddressLine3:
+            type:
+              - "null"
+              - string
           BankAccounts:
             type:
               - object
@@ -442,10 +757,30 @@ streams:
             type:
               - string
               - "null"
+          PayAsYouEarn:
+            type:
+              - "null"
+              - string
+          ResellerCode:
+            type:
+              - "null"
+              - string
+          ResellerName:
+            type:
+              - "null"
+              - string
           SalesVATCode:
             type:
               - string
               - "null"
+          VATLiability:
+            type:
+              - "null"
+              - string
+          AddressSource:
+            type:
+              - "null"
+              - integer
           CustomerSince:
             type:
               - string
@@ -454,6 +789,10 @@ streams:
             type:
               - number
               - "null"
+          IntraStatArea:
+            type:
+              - "null"
+              - string
           SalesCurrency:
             type:
               - string
@@ -494,6 +833,10 @@ streams:
             type:
               - string
               - "null"
+          PhoneExtension:
+            type:
+              - "null"
+              - string
           ShippingMethod:
             type:
               - string
@@ -538,6 +881,19 @@ streams:
             type:
               - number
               - "null"
+          DatevDebtorCode:
+            type:
+              - "null"
+              - string
+          EstablishedDate:
+            type:
+              - "null"
+              - string
+            format: date-time
+          IntraStatSystem:
+            type:
+              - "null"
+              - string
           InvoicingMethod:
             type:
               - number
@@ -570,6 +926,10 @@ streams:
             type:
               - number
               - "null"
+          SalesTaxSchedule:
+            type:
+              - "null"
+              - string
           ShippingLeadDays:
             type:
               - number
@@ -578,14 +938,26 @@ streams:
             type:
               - number
               - "null"
+          ActivitySubSector:
+            type:
+              - "null"
+              - string
           ChamberOfCommerce:
             type:
               - string
               - "null"
+          DatevCreditorCode:
+            type:
+              - "null"
+              - string
           GLAccountPurchase:
             type:
               - string
               - "null"
+          IncotermCodeSales:
+            type:
+              - "null"
+              - string
           CreditLinePurchase:
             type:
               - number
@@ -610,14 +982,42 @@ streams:
             type:
               - string
               - "null"
+          IncotermCodePurchase:
+            type:
+              - "null"
+              - string
+          IncotermVersionSales:
+            type:
+              - "null"
+              - integer
           PeppolIdentifierType:
             type:
               - number
               - "null"
+          SalesTaxScheduleCode:
+            type:
+              - "null"
+              - string
           ConsolidationScenario:
             type:
               - number
               - "null"
+          CostcenterDescription:
+            type:
+              - "null"
+              - string
+          IntraStatDeliveryTerm:
+            type:
+              - "null"
+              - string
+          IntraStatTransactionA:
+            type:
+              - "null"
+              - string
+          IntraStatTransactionB:
+            type:
+              - "null"
+              - string
           InvoiceAttachmentType:
             type:
               - number
@@ -646,10 +1046,26 @@ streams:
             type:
               - boolean
               - "null"
+          IncotermAddressPurchase:
+            type:
+              - "null"
+              - string
+          IncotermVersionPurchase:
+            type:
+              - "null"
+              - integer
           SalesVATCodeDescription:
             type:
               - string
               - "null"
+          UniqueTaxpayerReference:
+            type:
+              - "null"
+              - string
+          IntraStatTransportMethod:
+            type:
+              - "null"
+              - string
           PaymentConditionPurchase:
             type:
               - string
@@ -678,6 +1094,10 @@ streams:
             type:
               - string
               - "null"
+          SalesTaxScheduleDescription:
+            type:
+              - "null"
+              - string
           AutomaticProcessProposedEntry:
             type:
               - number
@@ -740,6 +1160,13 @@ streams:
               {{ format_datetime(record['ControlledDate'][6:-2] | int,
               '%Y-%m-%dT%H:%M:%S.%fZ', '%ms') if record['ControlledDate'] else
               None }}
+          - type: AddedFieldDefinition
+            path:
+              - EstablishedDate
+            value: >-
+              {{ format_datetime(record['EstablishedDate'][6:-2] | int,
+              '%Y-%m-%dT%H:%M:%S.%fZ', '%ms') if record['EstablishedDate'] else
+              None }}
     incremental_sync:
       type: DatetimeBasedCursor
       cursor_field: Modified
@@ -775,7 +1202,11 @@ streams:
         request_headers:
           $ref: "#/definitions/linked/HttpRequester/request_headers"
         request_parameters:
-          $ref: "#/definitions/linked/HttpRequester/request_parameters"
+          $filter: >-
+            Modified ge datetime'{{ format_datetime(stream_interval.start_time,
+            '%Y-%m-%dT%H:%M:%S') }}'
+          $select: >-
+            Notes,Number,Created,Creator,EndDate,EntryID,Printed,Currency,Division,Modified,Modifier,InvoiceTo,OrderedBy,StartDate,BlockEntry,InvoiceDay,InvoicedTo,Description,InvoiceToName,OrderedByName,Classification,CreatorFullName,ReasonCancelled,CancellationDate,CustomerPONumber,ModifierFullName,PaymentCondition,SubscriptionType,ClassificationCode,InvoicingStartDate,ReasonCancelledCode,SubscriptionTypeCode,InvoiceToContactPerson,OrderedByContactPerson,ClassificationDescription,ReasonCancelledDescription,PaymentConditionDescription,SubscriptionTypeDescription,InvoiceToContactPersonFullName,OrderedByContactPersonFullName,Project
       record_selector:
         type: RecordSelector
         extractor:
@@ -799,11 +1230,23 @@ streams:
         type: object
         $schema: http://json-schema.org/schema#
         properties:
+          Notes:
+            type:
+              - string
+              - "null"
+          Number:
+            type:
+              - integer
+              - "null"
           Created:
             type:
               - string
               - "null"
             format: date-time
+          Creator:
+            type:
+              - string
+              - "null"
           EndDate:
             type:
               - string
@@ -813,31 +1256,151 @@ streams:
             type:
               - string
               - "null"
+          Printed:
+            type:
+              - boolean
+              - "null"
+          Project:
+            type:
+              - string
+              - "null"
+          Currency:
+            type:
+              - string
+              - "null"
+          Division:
+            type:
+              - integer
+              - "null"
           Modified:
             type:
               - string
               - "null"
             format: date-time
+          Modifier:
+            type:
+              - string
+              - "null"
+          InvoiceTo:
+            type:
+              - string
+              - "null"
+          OrderedBy:
+            type:
+              - string
+              - "null"
           StartDate:
             type:
               - string
               - "null"
             format: date-time
+          BlockEntry:
+            type:
+              - boolean
+              - "null"
+          InvoiceDay:
+            type:
+              - integer
+              - "null"
           InvoicedTo:
             type:
               - string
               - "null"
             format: date-time
+          Description:
+            type:
+              - string
+              - "null"
+          InvoiceToName:
+            type:
+              - string
+              - "null"
+          OrderedByName:
+            type:
+              - string
+              - "null"
+          Classification:
+            type:
+              - string
+              - "null"
+          CreatorFullName:
+            type:
+              - string
+              - "null"
+          ReasonCancelled:
+            type:
+              - string
+              - "null"
           CancellationDate:
             type:
               - string
               - "null"
             format: date-time
+          CustomerPONumber:
+            type:
+              - string
+              - "null"
+          ModifierFullName:
+            type:
+              - string
+              - "null"
+          PaymentCondition:
+            type:
+              - string
+              - "null"
+          SubscriptionType:
+            type:
+              - string
+              - "null"
+          ClassificationCode:
+            type:
+              - string
+              - "null"
           InvoicingStartDate:
             type:
               - string
               - "null"
             format: date-time
+          ReasonCancelledCode:
+            type:
+              - string
+              - "null"
+          SubscriptionTypeCode:
+            type:
+              - string
+              - "null"
+          InvoiceToContactPerson:
+            type:
+              - string
+              - "null"
+          OrderedByContactPerson:
+            type:
+              - string
+              - "null"
+          ClassificationDescription:
+            type:
+              - string
+              - "null"
+          ReasonCancelledDescription:
+            type:
+              - string
+              - "null"
+          PaymentConditionDescription:
+            type:
+              - string
+              - "null"
+          SubscriptionTypeDescription:
+            type:
+              - string
+              - "null"
+          InvoiceToContactPersonFullName:
+            type:
+              - string
+              - "null"
+          OrderedByContactPersonFullName:
+            type:
+              - string
+              - "null"
         additionalProperties: true
     transformations:
       - type: AddFields
@@ -923,7 +1486,11 @@ streams:
         request_headers:
           $ref: "#/definitions/linked/HttpRequester/request_headers"
         request_parameters:
-          $ref: "#/definitions/linked/HttpRequester/request_parameters"
+          $filter: >-
+            Modified ge datetime'{{ format_datetime(stream_interval.start_time,
+            '%Y-%m-%dT%H:%M:%S') }}'
+          $select: >-
+            ID,Item,Notes,ToDate,VATCode,AmountDC,AmountFC,Costunit,Discount,FromDate,Modified,NetPrice,Quantity,UnitCode,UnitPrice,Costcenter,Description,VATAmountFC,ItemDescription,UnitDescription,VATCodeDescription,LineTypeDescription,CustomField,Division,EntryID,LineNumber,LineType,SubscriptionNumber
       record_selector:
         type: RecordSelector
         extractor:
@@ -951,21 +1518,117 @@ streams:
             type:
               - string
               - "null"
+          Item:
+            type:
+              - string
+              - "null"
+          Notes:
+            type:
+              - string
+              - "null"
           ToDate:
             type:
               - string
               - "null"
             format: date-time
+          EntryID:
+            type:
+              - string
+              - "null"
+          VATCode:
+            type:
+              - string
+              - "null"
+          AmountDC:
+            type:
+              - number
+              - "null"
+          AmountFC:
+            type:
+              - number
+              - "null"
+          Costunit:
+            type:
+              - string
+              - "null"
+          Discount:
+            type:
+              - number
+              - "null"
+          Division:
+            type:
+              - integer
+              - "null"
           FromDate:
             type:
               - string
               - "null"
             format: date-time
+          LineType:
+            type:
+              - integer
+              - "null"
           Modified:
             type:
               - string
               - "null"
             format: date-time
+          NetPrice:
+            type:
+              - number
+              - "null"
+          Quantity:
+            type:
+              - number
+              - "null"
+          UnitCode:
+            type:
+              - string
+              - "null"
+          UnitPrice:
+            type:
+              - number
+              - "null"
+          Costcenter:
+            type:
+              - string
+              - "null"
+          LineNumber:
+            type:
+              - integer
+              - "null"
+          CustomField:
+            type:
+              - string
+              - "null"
+          Description:
+            type:
+              - string
+              - "null"
+          VATAmountFC:
+            type:
+              - number
+              - "null"
+          ItemDescription:
+            type:
+              - string
+              - "null"
+          UnitDescription:
+            type:
+              - string
+              - "null"
+          SubscriptionNumber:
+            type:
+              - integer
+              - "null"
+          VATCodeDescription:
+            type:
+              - string
+              - "null"
+          LineTypeDescription:
+            type:
+              - string
+              - "null"
         additionalProperties: true
     transformations:
       - type: AddFields
@@ -1023,7 +1686,11 @@ streams:
         request_headers:
           $ref: "#/definitions/linked/HttpRequester/request_headers"
         request_parameters:
-          $ref: "#/definitions/linked/HttpRequester/request_parameters"
+          $filter: >-
+            Modified ge datetime'{{ format_datetime(stream_interval.start_time,
+            '%Y-%m-%dT%H:%M:%S') }}'
+          $select: >-
+            ID,Created,Modified,Abstract,Balance,Code,Creator,CreatorFullName,Description,Division,IsTupleSubElement,Modifier,ModifierFullName,Name,Nillable,Parent,PeriodType,SubstitutionGroup,TaxonomyNamespace,TaxonomyNamespaceDescription,Type
       record_selector:
         type: RecordSelector
         extractor:
@@ -1051,16 +1718,88 @@ streams:
             type:
               - string
               - "null"
+          Code:
+            type:
+              - "null"
+              - string
+          Name:
+            type:
+              - "null"
+              - string
+          Type:
+            type:
+              - "null"
+              - string
+          Parent:
+            type:
+              - "null"
+              - string
+          Balance:
+            type:
+              - "null"
+              - string
           Created:
             type:
               - string
               - "null"
             format: date-time
+          Creator:
+            type:
+              - "null"
+              - string
+          Abstract:
+            type:
+              - "null"
+              - boolean
+          Division:
+            type:
+              - "null"
+              - integer
           Modified:
             type:
               - string
               - "null"
             format: date-time
+          Modifier:
+            type:
+              - "null"
+              - string
+          Nillable:
+            type:
+              - "null"
+              - boolean
+          PeriodType:
+            type:
+              - "null"
+              - string
+          Description:
+            type:
+              - "null"
+              - string
+          CreatorFullName:
+            type:
+              - "null"
+              - string
+          ModifierFullName:
+            type:
+              - "null"
+              - string
+          IsTupleSubElement:
+            type:
+              - "null"
+              - boolean
+          SubstitutionGroup:
+            type:
+              - "null"
+              - string
+          TaxonomyNamespace:
+            type:
+              - "null"
+              - string
+          TaxonomyNamespaceDescription:
+            type:
+              - "null"
+              - string
         additionalProperties: true
     transformations:
       - type: AddFields
@@ -1097,7 +1836,9 @@ streams:
           $ref: "#/definitions/linked/HttpRequester/error_handler"
         request_headers:
           $ref: "#/definitions/linked/HttpRequester/request_headers"
-        request_parameters: {}
+        request_parameters:
+          $select: >-
+            ID,Code,Type,Created,Modified,IsBlocked,BalanceSide,BalanceType,Description,TypeDescription,AllowCostsInSales,AssimilatedVATBox,BelcotaxType,Compress,Costcenter,CostcenterDescription,Costunit,CostunitDescription,Creator,CreatorFullName,CustomField,DescriptionTermID,Division,ExcludeVATListing,ExpenseNonDeductiblePercentage,Matching,Modifier,ModifierFullName,PrivateGLAccount,PrivatePercentage,ReportingCode,RevalueCurrency,SearchCode,UseCostcenter,UseCostunit,VATCode,VATDescription,VATGLAccountType,VATNonDeductibleGLAccount,VATNonDeductiblePercentage,VATSystem,YearEndCostGLAccount,YearEndReflectionGLAccount
       record_selector:
         type: RecordSelector
         extractor:
@@ -1132,19 +1873,59 @@ streams:
               - "null"
           Type:
             type:
-              - string
+              - integer
               - "null"
           Created:
             type:
               - string
               - "null"
             format: date-time
+          Creator:
+            type:
+              - "null"
+              - string
+          VATCode:
+            type:
+              - "null"
+              - string
+          Compress:
+            type:
+              - "null"
+              - boolean
+          Costunit:
+            type:
+              - "null"
+              - string
+          Division:
+            type:
+              - "null"
+              - integer
+          Matching:
+            type:
+              - "null"
+              - boolean
           Modified:
             type: string
+          Modifier:
+            type:
+              - "null"
+              - string
           IsBlocked:
             type:
               - boolean
               - "null"
+          VATSystem:
+            type:
+              - "null"
+              - string
+          Costcenter:
+            type:
+              - "null"
+              - string
+          SearchCode:
+            type:
+              - "null"
+              - string
           BalanceSide:
             type:
               - string
@@ -1153,14 +1934,106 @@ streams:
             type:
               - string
               - "null"
+          CustomField:
+            type:
+              - "null"
+              - string
           Description:
             type:
               - string
               - "null"
+          UseCostunit:
+            type:
+              - "null"
+              - integer
+          BelcotaxType:
+            type:
+              - "null"
+              - integer
+          ReportingCode:
+            type:
+              - "null"
+              - string
+          UseCostcenter:
+            type:
+              - "null"
+              - integer
+          VATDescription:
+            type:
+              - "null"
+              - string
+          CreatorFullName:
+            type:
+              - "null"
+              - string
+          RevalueCurrency:
+            type:
+              - "null"
+              - boolean
           TypeDescription:
             type:
               - string
               - "null"
+          ModifierFullName:
+            type:
+              - "null"
+              - string
+          PrivateGLAccount:
+            type:
+              - "null"
+              - string
+          VATGLAccountType:
+            type:
+              - "null"
+              - string
+          AllowCostsInSales:
+            type:
+              - "null"
+              - integer
+          AssimilatedVATBox:
+            type:
+              - "null"
+              - integer
+          DescriptionTermID:
+            type:
+              - "null"
+              - integer
+          ExcludeVATListing:
+            type:
+              - "null"
+              - integer
+          PrivatePercentage:
+            type:
+              - "null"
+              - number
+          CostunitDescription:
+            type:
+              - "null"
+              - string
+          YearEndCostGLAccount:
+            type:
+              - "null"
+              - string
+          CostcenterDescription:
+            type:
+              - "null"
+              - string
+          VATNonDeductibleGLAccount:
+            type:
+              - "null"
+              - string
+          VATNonDeductiblePercentage:
+            type:
+              - "null"
+              - number
+          YearEndReflectionGLAccount:
+            type:
+              - "null"
+              - string
+          ExpenseNonDeductiblePercentage:
+            type:
+              - "null"
+              - number
         additionalProperties: true
     transformations:
       - type: AddFields
@@ -1178,7 +2051,7 @@ streams:
               {{ format_datetime(record['Modified'][6:-2] | int,
               '%Y-%m-%dT%H:%M:%S.%fZ', '%ms') if record['Modified'] else None }}
   - type: DeclarativeStream
-    name: bulk__financial__transaction_lines
+    name: bulk_financial__transaction_lines
     retriever:
       type: SimpleRetriever
       decoder:
@@ -1202,7 +2075,7 @@ streams:
             Modified ge datetime'{{ format_datetime(stream_interval.start_time,
             '%Y-%m-%dT%H:%M:%S') }}'
           $select: >-
-            ID,EntryID,EntryNumber,LineNumber,LineType,Type,Date,Created,Modified,Description,Division,Document,DocumentNumber,DocumentSubject,DueDate,Account,AccountCode,AccountName,AmountDC,AmountFC,AmountVATBaseFC,AmountVATFC,Asset,AssetCode,AssetDescription,CostCenter,CostCenterDescription,CostUnit,CostUnitDescription,Creator,CreatorFullName,Currency,FinancialPeriod,FinancialYear,GLAccount,GLAccountCode,GLAccountDescription,InvoiceNumber,Item,ItemCode,ItemDescription,JournalCode,JournalDescription,Modifier,ModifierFullName,Notes,OffsetID,OrderNumber,Project,ProjectCode,ProjectDescription,Quantity,Status,Subscription,SubscriptionDescription,VATCode,VATCodeDescription,VATPercentage,VATType,YourRef
+            ID,Date,Created,DueDate,EntryID,AmountDC,AmountFC,Division,Modified,GLAccount,LineNumber,GLAccountCode,GLAccountDescription,Account,AccountCode,AccountName,AmountVATBaseFC,AmountVATFC,Asset,AssetCode,AssetDescription,CostCenter,CostCenterDescription,CostUnit,CostUnitDescription,Creator,CreatorFullName,Currency,CustomField,Description,Document,DocumentNumber,DocumentSubject,EntryNumber,ExchangeRate,ExternalLinkDescription,ExternalLinkReference,ExtraDutyAmountFC,ExtraDutyPercentage,FinancialPeriod,FinancialYear,InvoiceNumber,Item,ItemCode,ItemDescription,JournalCode,JournalDescription,LineType,Modifier,ModifierFullName,Notes,OffsetID,OrderNumber,PaymentDiscountAmount,PaymentReference,Project,ProjectCode,ProjectDescription,Quantity,SerialNumber,Status,Subscription,SubscriptionDescription,TrackingNumber,TrackingNumberDescription,Type,VATCode,VATCodeDescription,VATPercentage,VATType,YourRef
       record_selector:
         type: RecordSelector
         extractor:
@@ -1236,11 +2109,39 @@ streams:
               - string
               - "null"
             format: date-time
+          Item:
+            type:
+              - "null"
+              - string
+          Type:
+            type:
+              - "null"
+              - integer
+          Asset:
+            type:
+              - "null"
+              - string
+          Notes:
+            type:
+              - "null"
+              - string
+          Status:
+            type:
+              - "null"
+              - integer
+          Account:
+            type:
+              - "null"
+              - string
           Created:
             type:
               - string
               - "null"
             format: date-time
+          Creator:
+            type:
+              - "null"
+              - string
           DueDate:
             type:
               - string
@@ -1250,6 +2151,22 @@ streams:
             type:
               - string
               - "null"
+          Project:
+            type:
+              - "null"
+              - string
+          VATCode:
+            type:
+              - "null"
+              - string
+          VATType:
+            type:
+              - "null"
+              - string
+          YourRef:
+            type:
+              - "null"
+              - string
           AmountDC:
             type:
               - number
@@ -1258,28 +2175,216 @@ streams:
             type:
               - number
               - "null"
+          CostUnit:
+            type:
+              - "null"
+              - string
+          Currency:
+            type:
+              - "null"
+              - string
           Division:
             type:
               - number
               - "null"
+          Document:
+            type:
+              - "null"
+              - string
+          ItemCode:
+            type:
+              - "null"
+              - string
+          LineType:
+            type:
+              - "null"
+              - integer
           Modified:
             type: string
+          Modifier:
+            type:
+              - "null"
+              - string
+          OffsetID:
+            type:
+              - "null"
+              - string
+          Quantity:
+            type:
+              - "null"
+              - number
+          AssetCode:
+            type:
+              - "null"
+              - string
           GLAccount:
             type:
               - string
               - "null"
+          CostCenter:
+            type:
+              - "null"
+              - string
           LineNumber:
             type:
               - number
               - "null"
+          AccountCode:
+            type:
+              - "null"
+              - string
+          AccountName:
+            type:
+              - "null"
+              - string
+          AmountVATFC:
+            type:
+              - "null"
+              - number
+          CustomField:
+            type:
+              - "null"
+              - string
+          Description:
+            type:
+              - "null"
+              - string
+          EntryNumber:
+            type:
+              - "null"
+              - integer
+          JournalCode:
+            type:
+              - "null"
+              - string
+          OrderNumber:
+            type:
+              - "null"
+              - integer
+          ProjectCode:
+            type:
+              - "null"
+              - string
+          ExchangeRate:
+            type:
+              - "null"
+              - number
+          SerialNumber:
+            type:
+              - "null"
+              - string
+          Subscription:
+            type:
+              - "null"
+              - string
+          FinancialYear:
+            type:
+              - "null"
+              - integer
           GLAccountCode:
             type:
               - string
               - "null"
+          InvoiceNumber:
+            type:
+              - "null"
+              - integer
+          VATPercentage:
+            type:
+              - "null"
+              - number
+          DocumentNumber:
+            type:
+              - "null"
+              - integer
+          TrackingNumber:
+            type:
+              - "null"
+              - string
+          AmountVATBaseFC:
+            type:
+              - "null"
+              - number
+          CreatorFullName:
+            type:
+              - "null"
+              - string
+          DocumentSubject:
+            type:
+              - "null"
+              - string
+          FinancialPeriod:
+            type:
+              - "null"
+              - integer
+          ItemDescription:
+            type:
+              - "null"
+              - string
+          AssetDescription:
+            type:
+              - "null"
+              - string
+          ModifierFullName:
+            type:
+              - "null"
+              - string
+          PaymentReference:
+            type:
+              - "null"
+              - string
+          ExtraDutyAmountFC:
+            type:
+              - "null"
+              - number
+          JournalDescription:
+            type:
+              - "null"
+              - string
+          ProjectDescription:
+            type:
+              - "null"
+              - string
+          VATCodeDescription:
+            type:
+              - "null"
+              - string
+          CostUnitDescription:
+            type:
+              - "null"
+              - string
+          ExtraDutyPercentage:
+            type:
+              - "null"
+              - number
           GLAccountDescription:
             type:
               - string
               - "null"
+          CostCenterDescription:
+            type:
+              - "null"
+              - string
+          ExternalLinkReference:
+            type:
+              - "null"
+              - string
+          PaymentDiscountAmount:
+            type:
+              - "null"
+              - number
+          ExternalLinkDescription:
+            type:
+              - "null"
+              - string
+          SubscriptionDescription:
+            type:
+              - "null"
+              - string
+          TrackingNumberDescription:
+            type:
+              - "null"
+              - string
         additionalProperties: true
     transformations:
       - type: AddFields
@@ -1408,6 +2513,97 @@ streams:
               {{ format_datetime(record['DeletedDate'][6:-2] | int,
               '%Y-%m-%dT%H:%M:%S.%fZ', '%ms') if record['DeletedDate'] else None
               }}
+  - type: DeclarativeStream
+    name: financial__gl_account_classification_mappings
+    retriever:
+      type: SimpleRetriever
+      decoder:
+        type: JsonDecoder
+      paginator:
+        $ref: "#/definitions/linked/SimpleRetriever/paginator"
+      requester:
+        type: HttpRequester
+        url: >-
+          https://start.exactonline.nl/api/v1/{{ stream_partition.division
+          }}/financial/GLAccountClassificationMappings
+        http_method: GET
+        authenticator:
+          $ref: "#/definitions/linked/HttpRequester/authenticator"
+        error_handler:
+          $ref: "#/definitions/linked/HttpRequester/error_handler"
+        request_headers:
+          $ref: "#/definitions/linked/HttpRequester/request_headers"
+        request_parameters:
+          $select: >-
+            ID,Classification,ClassificationCode,ClassificationDescription,Division,GLAccount,GLAccountCode,GLAccountDescription,GLSchemeCode,GLSchemeDescription,GLSchemeID
+      record_selector:
+        type: RecordSelector
+        extractor:
+          type: DpathExtractor
+          field_path:
+            - d
+            - results
+      partition_router:
+        type: SubstreamPartitionRouter
+        parent_stream_configs:
+          - type: ParentStreamConfig
+            stream:
+              $ref: "#/streams/0"
+            parent_key: Code
+            partition_field: division
+    primary_key:
+      - ID
+    schema_loader:
+      type: InlineSchemaLoader
+      schema:
+        type: object
+        $schema: http://json-schema.org/schema#
+        properties:
+          ID:
+            type:
+              - "null"
+              - string
+          Division:
+            type:
+              - "null"
+              - integer
+          GLAccount:
+            type:
+              - "null"
+              - string
+          GLSchemeID:
+            type:
+              - "null"
+              - string
+          GLSchemeCode:
+            type:
+              - "null"
+              - string
+          GLAccountCode:
+            type:
+              - "null"
+              - string
+          Classification:
+            type:
+              - "null"
+              - string
+          ClassificationCode:
+            type:
+              - "null"
+              - string
+          GLSchemeDescription:
+            type:
+              - "null"
+              - string
+          GLAccountDescription:
+            type:
+              - "null"
+              - string
+          ClassificationDescription:
+            type:
+              - "null"
+              - string
+        additionalProperties: true
 
 spec:
   type: Spec
@@ -1477,11 +2673,10 @@ spec:
         type: string
         order: 0
         title: Client ID
-        airbyte_secret: true
       start_date:
         type: string
         description: Records modified on or after this date are synced on the first run.
-        order: 5
+        order: 4
         title: Start date
         format: date-time
         pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$
@@ -1497,7 +2692,7 @@ spec:
         description: >-
           Your default Exact division code (CurrentDivision). Used only to list
           the divisions you can access; data is synced for all of them.
-        order: 6
+        order: 5
         title: Current division
         examples:
           - 752848
@@ -1518,6 +2713,7 @@ spec:
         description: >-
           The date the current access token expires in. This field might be
           overridden by the connector based on the OAuth API response.
+        order: 6
         title: Token expiry date
         format: date-time
         airbyte_hidden: true
@@ -1550,31 +2746,67 @@ metadata:
     system__divisions:
       isStale: false
       hasRecords: true
-      streamHash: c42af7f32a0e53d44d91a7a02e0c74a2a80b2419
+      streamHash: b9b650f66f4d475887ec90bdb1470579ddece361
       hasResponse: true
       primaryKeysAreUnique: true
       primaryKeysArePresent: true
       responsesAreSuccessful: true
+    bulk_crm__accounts:
+      isStale: false
+      hasRecords: false
+      streamHash: 9d08a413c2b746b3d918bdc32ee464ded8ee9d44
+      hasResponse: true
+      primaryKeysAreUnique: true
+      primaryKeysArePresent: true
+      responsesAreSuccessful: false
     bulk__crm__accounts:
+      streamHash: 2a046b5abe6b1d3467c0eda9533afc37f9aca490
+    financial__gl_accounts:
+      isStale: true
+      hasRecords: true
+      streamHash: 3b7d9748890234177d68a8773ae19f57f8af428e
+      hasResponse: true
+      primaryKeysAreUnique: true
+      primaryKeysArePresent: true
+      responsesAreSuccessful: true
+    subscription__subscriptions:
       isStale: false
       hasRecords: true
-      streamHash: f0663413002ba855956ea99fa3dec4cffdcf6094
+      streamHash: 6f0aa7dd67e6107ad080fb5636330d9ec5915750
       hasResponse: true
       primaryKeysAreUnique: true
       primaryKeysArePresent: true
       responsesAreSuccessful: true
-    financial__gl_accounts:
-      streamHash: 5bc4def6cd23996b5eefccc8569673008b74de76
-    subscription__subscriptions:
-      streamHash: de4b93698dfd8e7c2a82584ff927abf2041b76cd
     financial__gl_classifications:
       streamHash: d4b0b1e6ba8d4036dd8997842c05dd17b7d6a833
     subscription__subscription_lines:
-      streamHash: 78237f4c94885faba7166b79057f1cbad9403026
+      isStale: false
+      hasRecords: false
+      streamHash: 5d80fcb79f09fce5bb657e5400889f996f17bd96
+      hasResponse: true
+      primaryKeysAreUnique: true
+      primaryKeysArePresent: true
+      responsesAreSuccessful: false
+    bulk_financial__transaction_lines:
+      streamHash: f3dd3bbf4cfa4aa6328341ab805b91a76d65f0fb
+      isStale: false
+      hasResponse: true
+      responsesAreSuccessful: true
+      hasRecords: true
+      primaryKeysArePresent: true
+      primaryKeysAreUnique: true
     bulk__financial__transaction_lines:
       isStale: false
       hasRecords: true
       streamHash: 918f498980ba466ac5d7e97f330ab42f05eb44e9
+      hasResponse: true
+      primaryKeysAreUnique: true
+      primaryKeysArePresent: true
+      responsesAreSuccessful: true
+    financial__gl_account_classification_mappings:
+      isStale: false
+      hasRecords: true
+      streamHash: 77fcc54e0536419317483a9efa2e74dd118b4b21
       hasResponse: true
       primaryKeysAreUnique: true
       primaryKeysArePresent: true

@@ -31,13 +31,14 @@ Complete the OAuth consent flow (`https://start.exactonline.<tld>/api/oauth2/aut
 | Stream | Primary key |
 |---|---|
 | `system__divisions` | `Code` |
-| `bulk__crm__accounts` | `ID` |
+| `bulk_crm__accounts` | `ID` |
 | `subscription__subscriptions` | `EntryID` |
 | `subscription__subscription_lines` | `ID` |
 | `financial__gl_classifications` | `ID` |
 | `financial__gl_accounts` | `ID` |
-| `bulk__financial__transaction_lines` | - |
+| `bulk_financial__transaction_lines` | `ID` |
 | `sync__deleted` | `ID` |
+| `financial__gl_account_classification_mappings` | `ID` |
 
 `system__divisions` lists every division the connecting user can access; the other streams are partitioned by division. Most streams sync incrementally on the `Modified` field; `sync__deleted` is full refresh, ordered by `Timestamp`, and returns deletion records across Exact's entities.
 
@@ -48,6 +49,7 @@ Complete the OAuth consent flow (`https://start.exactonline.<tld>/api/oauth2/aut
 
 | Version | Date       | Pull Request | Subject                          |
 |---------|------------|---------------|-----------------------------------|
+| 0.2.0   | 2026-11-30 |               | Add `financial__gl_account_classification_mappings` stream and additional fields to existing streams |
 | 0.1.0   | 2026-11-30 |               | New Source: Exact Online           |
 
 </details>

@@ -5,7 +5,7 @@ data:
   connectorSubtype: api
   connectorType: source
   definitionId: db55dee3-e7c0-489d-8639-63ddbec70c0f
-  dockerImageTag: "0.1.0"
+  dockerImageTag: "0.2.0"
   dockerRepository: airbyte/source-exact-online
   githubIssueLabel: source-exact-online
   icon: icon.svg
