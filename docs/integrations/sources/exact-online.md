@@ -24,7 +24,8 @@ Complete the OAuth consent flow (`https://start.exactonline.<tld>/api/oauth2/aut
 1. In Airbyte, create a new source and select **Exact Online**.
 2. Enter the **Client ID**, **Client Secret**, and **Refresh Token**.
 3. Enter the **Current Division** (an integer division ID the connecting user can access).
-4. Click **Set up source**.
+4. Optionally set **Lookback days** to re-read that many days before the saved bookmark on each incremental sync, to catch rows Exact saved late (default `1`).
+5. Click **Set up source**.
 
 ## Supported streams
 
@@ -40,7 +41,7 @@ Complete the OAuth consent flow (`https://start.exactonline.<tld>/api/oauth2/aut
 | `sync__deleted` | `ID` |
 | `financial__gl_account_classification_mappings` | `ID` |
 
-`system__divisions` lists every division the connecting user can access; the other streams are partitioned by division. Most streams sync incrementally on the `Modified` field; `sync__deleted` is full refresh, ordered by `Timestamp`, and returns deletion records across Exact's entities.
+`system__divisions` lists every division the connecting user can access; the other streams are partitioned by division. Most streams sync incrementally on the `Modified` field; `sync__deleted` syncs incrementally on `DeletedDate` and returns deletion records across Exact's entities.
 
 ## Changelog
 
@@ -49,6 +50,7 @@ Complete the OAuth consent flow (`https://start.exactonline.<tld>/api/oauth2/aut
 
 | Version | Date       | Pull Request | Subject                          |
 |---------|------------|---------------|-----------------------------------|
+| 0.2.1   | 2026-12-16 |               | Add configurable lookback window for incremental streams; make `sync__deleted` incremental |
 | 0.2.0   | 2026-11-30 |               | Add `financial__gl_account_classification_mappings` stream and additional fields to existing streams |
 | 0.1.0   | 2026-11-30 |               | New Source: Exact Online           |
 
